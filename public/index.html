@@ -1,31 +1,108 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Live Chat</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Chat</title>
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- Placeholder for icons if needed, using unicode/svg mostly -->
 </head>
 <body>
 
-<div class="join-screen" id="joinScreen">
-  <h2>Join Chat</h2>
-  <input id="username" placeholder="Enter your name" />
-  <button onclick="joinChat()">Join</button>
-</div>
+  <div class="app-container" id="app">
+    
+    <!-- JOIN SCREEN -->
+    <div class="join-screen" id="joinScreen">
+      <div class="glass-panel join-card">
+        <div class="window-controls">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <h2>Welcome to Aura</h2>
+        <p>Enter your alias to join the secure channel.</p>
+        <div class="input-group">
+          <input id="username" placeholder="Username" autocomplete="off" />
+          <button onclick="joinChat()">Enter <span class="arrow">→</span></button>
+        </div>
+      </div>
+    </div>
 
-<div class="chat-screen hidden" id="chatScreen">
-  <header>💬 Live Chat</header>
+    <!-- MAIN CHAT SCREEN -->
+    <div class="chat-screen hidden" id="chatScreen">
+      
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="window-controls">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        
+        <div class="profile-section">
+          <div class="avatar" id="myAvatar"></div>
+          <h3 id="myName">User</h3>
+        </div>
 
-  <div id="messages"></div>
+        <div class="users-list-container">
+          <h4>Active Users</h4>
+          <ul id="usersList">
+            <!-- User items injected here -->
+          </ul>
+        </div>
 
-  <div class="input-area">
-    <input id="messageInput" placeholder="Type a message..." />
-    <button onclick="sendMessage()">Send</button>
+        <div class="sidebar-footer">
+          <button class="theme-toggle" onclick="toggleTheme()">
+            🌙 / ☀️
+          </button>
+        </div>
+      </aside>
+
+      <!-- CHAT AREA -->
+      <main class="chat-area">
+        <header class="chat-header">
+          <div class="header-info">
+            <span class="channel-name"># General</span>
+            <span class="user-count" id="userCount">1 active</span>
+          </div>
+          <div class="header-actions">
+            <!-- Future: Global call button? -->
+          </div>
+        </header>
+
+        <div id="messages" class="messages-container">
+          <!-- Messages injected here -->
+        </div>
+
+        <div class="input-area">
+          <button class="attach-btn">+</button>
+          <input id="messageInput" placeholder="Message #General..." autocomplete="off" />
+          <button class="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+      </main>
+
+      <!-- VIDEO CALL OVERLAY -->
+      <div id="callModal" class="call-modal hidden">
+        <div class="glass-panel call-card">
+          <h3 id="callStatus">Incoming Call...</h3>
+          <div class="video-container">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <video id="localVideo" autoplay playsinline muted></video>
+          </div>
+          <div class="call-controls">
+            <button id="acceptCallBtn" class="btn-green hidden" onclick="acceptCall()">Accept</button>
+            <button id="endCallBtn" class="btn-red" onclick="endCall()">End Call</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
   </div>
-</div>
 
-<!-- ✅ REQUIRED -->
-<script src="/socket.io/socket.io.js"></script>
-<script src="script.js"></script>
-
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/simple-peer@9.11.1/simplepeer.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
